@@ -1,2 +1,4 @@
 # Reportes guardados por el servidor local
 server/incidentes.jsonl
+# Pedidos de demo (datos personales de clientes)
+server/contactos.jsonl

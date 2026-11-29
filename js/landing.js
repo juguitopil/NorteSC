@@ -252,6 +252,20 @@
     document.querySelectorAll(".sala[id]").forEach((sala) => observer.observe(sala));
   }
 
+  // Logo oscuro cuando el logo queda sobre una sección clara (se revisa en cada scroll).
+  const seccionesClaras = [...document.querySelectorAll(".planes, .voces")];
+  function revisarBarra() {
+    const y = 40; // altura del logo
+    const clara = seccionesClaras.some((section) => {
+      const rect = section.getBoundingClientRect();
+      return rect.top <= y && rect.bottom > y;
+    });
+    document.body.classList.toggle("barra-clara", clara);
+  }
+  if (lenis) lenis.on("scroll", revisarBarra);
+  else window.addEventListener("scroll", revisarBarra, { passive: true });
+  revisarBarra();
+
   // --- Letras de plantilla ------------------------------------------------------------------
   function partirLetras(el) {
     const texto = el.textContent.trim();
@@ -341,6 +355,140 @@
       ease: "elastic.out(1, 0.6)",
       scrollTrigger: { trigger: ".credenciales", start: "top 80%" },
     });
+  }
+
+  // --- Calculadora de ahorro ---------------------------------------------------------------------
+  // Números del modelo de consumo (panel de trayectorias), camión 3 ejes, diésel a Bs 20,57:
+  // volver vacío de Santa Cruz a Comarapa = 53 L = Bs 1.096.
+  // Un viaje que no sale hacia un tramo cerrado = 6 h de ralentí evitadas × 2 L/h × Bs 20,57.
+  const VUELTA_VACIA_BS = 1096;
+  const CIERRE_EVITADO_BS = 6 * 2 * 20.57;
+  const PLAN_FLOTA_BS = 99;
+  const ahorro = {
+    camiones: document.querySelector("[data-camiones]"),
+    vueltas: document.querySelector("[data-vueltas]"),
+    cierres: document.querySelector("[data-cierres]"),
+    outCamiones: document.querySelector("[data-out-camiones]"),
+    outVueltas: document.querySelector("[data-out-vueltas]"),
+    outCierres: document.querySelector("[data-out-cierres]"),
+    total: document.querySelector("[data-ahorro]"),
+    plan: document.querySelector("[data-plan]"),
+    veces: document.querySelector("[data-veces]"),
+  };
+  const nf1 = new Intl.NumberFormat("es-BO", { maximumFractionDigits: 1 });
+
+  function calcularAhorro() {
+    if (!ahorro.camiones) return;
+    const camiones = Number(ahorro.camiones.value);
+    const vueltas = Number(ahorro.vueltas.value);
+    const cierres = Number(ahorro.cierres.value);
+    const total = camiones * vueltas * VUELTA_VACIA_BS + cierres * CIERRE_EVITADO_BS;
+    const plan = camiones * PLAN_FLOTA_BS;
+    ahorro.outCamiones.textContent = String(camiones);
+    ahorro.outVueltas.textContent = nf1.format(vueltas);
+    ahorro.outCierres.textContent = String(cierres);
+    ahorro.total.textContent = `Bs ${nf0.format(total)}`;
+    ahorro.plan.textContent = `Bs ${nf0.format(plan)}`;
+    ahorro.veces.textContent = `${nf1.format(total / plan)}×`;
+  }
+  for (const input of [ahorro.camiones, ahorro.vueltas, ahorro.cierres]) {
+    if (input) input.addEventListener("input", calcularAhorro);
+  }
+  calcularAhorro();
+
+  // --- Pedido de demo (sin señal, queda guardado y se envía al reconectar) -----------------------------
+  const PEDIDO_KEY = "nsc-demo-pendiente";
+  const demoForm = document.querySelector("[data-demo-form]");
+  const demoEstado = document.querySelector("[data-demo-estado]");
+  const demoBoton = document.querySelector("[data-demo-enviar]");
+
+  function avisoDemo(texto, tipo) {
+    demoEstado.textContent = texto;
+    demoEstado.className = `demo-estado ${tipo || ""}`;
+  }
+
+  async function enviarPedido(pedido) {
+    const response = await fetch("api/contacto", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(pedido),
+    });
+    if (response.status === 400) {
+      const data = await response.json().catch(() => ({}));
+      const error = new Error(data.error || "Revisa los datos del formulario.");
+      error.invalido = true;
+      throw error;
+    }
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  }
+
+  function guardarPendiente(pedido) {
+    try {
+      localStorage.setItem(PEDIDO_KEY, JSON.stringify(pedido));
+    } catch (_) {
+      // Sin almacenamiento: el chofer verá el aviso para reintentar.
+    }
+  }
+
+  async function reintentarPendiente() {
+    let pedido = null;
+    try {
+      pedido = JSON.parse(localStorage.getItem(PEDIDO_KEY) || "null");
+    } catch (_) {
+      pedido = null;
+    }
+    if (!pedido) return;
+    try {
+      await enviarPedido(pedido);
+      localStorage.removeItem(PEDIDO_KEY);
+      if (demoEstado) avisoDemo("Tu pedido de demo guardado ya se envió. Te escribimos pronto.", "ok");
+    } catch (_) {
+      // Sigue guardado; se reintenta en la próxima conexión.
+    }
+  }
+
+  if (demoForm) {
+    demoForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      let primero = null;
+      for (const input of demoForm.querySelectorAll("input[required]")) {
+        const invalido = !input.checkValidity() || !input.value.trim();
+        input.setAttribute("aria-invalid", String(invalido));
+        if (invalido && !primero) primero = input;
+      }
+      if (primero) {
+        avisoDemo("Completa los campos marcados para pedir la demo.", "error");
+        primero.focus();
+        return;
+      }
+      const datos = Object.fromEntries(new FormData(demoForm));
+      const pedido = {
+        nombre: datos.nombre.trim(),
+        empresa: datos.empresa.trim(),
+        telefono: datos.telefono.trim(),
+        camiones: Number(datos.camiones),
+        rutas: (datos.rutas || "").trim(),
+        t: Date.now(),
+      };
+      demoBoton.disabled = true;
+      avisoDemo("Enviando…");
+      try {
+        await enviarPedido(pedido);
+        demoForm.reset();
+        avisoDemo("Listo. Te escribimos por WhatsApp para coordinar la demo.", "ok");
+      } catch (error) {
+        if (error.invalido) {
+          avisoDemo(error.message, "error");
+        } else {
+          guardarPendiente(pedido);
+          avisoDemo("Sin conexión: guardamos tu pedido en este teléfono y se envía solo cuando vuelva la señal.", "ok");
+        }
+      } finally {
+        demoBoton.disabled = false;
+      }
+    });
+    window.addEventListener("online", reintentarPendiente);
+    reintentarPendiente();
   }
 
   // --- Credenciales: inclinación 3D y frases ---------------------------------------------------

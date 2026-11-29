@@ -179,6 +179,44 @@ async function handleSms(req, res) {
   return send(req, res, ok ? 200 : 400, ok ? "OK" : `ERROR ${result}`, "text/plain; charset=utf-8");
 }
 
+// --- pedidos de demo (empresas interesadas) ----------------------------------------
+const CONTACTOS_FILE = path.join(__dirname, "contactos.jsonl");
+const contactBuckets = new Map();
+const texto = (value, max) => (typeof value === "string" ? value.replace(/[\u0000-\u001f]/g, " ").trim().slice(0, max) : "");
+
+async function handleContacto(req, res) {
+  const ip = req.socket.remoteAddress;
+  const now = Date.now();
+  const bucket = contactBuckets.get(ip) || { start: now, n: 0 };
+  if (now - bucket.start > RATE.windowMs) {
+    bucket.start = now;
+    bucket.n = 0;
+  }
+  if (bucket.n >= 5) return sendJson(req, res, 429, { error: "Demasiados pedidos, espera unos minutos." });
+
+  let data;
+  try {
+    data = JSON.parse(await readBody(req));
+  } catch (_) {
+    return sendJson(req, res, 400, { error: "Datos inválidos." });
+  }
+  const pedido = {
+    nombre: texto(data.nombre, 80),
+    empresa: texto(data.empresa, 100),
+    telefono: texto(data.telefono, 30),
+    camiones: Number.isInteger(Number(data.camiones)) ? Math.min(5000, Math.max(0, Number(data.camiones))) : 0,
+    rutas: texto(data.rutas, 200),
+  };
+  if (!pedido.nombre || !pedido.empresa || !/\d{6,}/.test(pedido.telefono.replace(/\D/g, "")) || pedido.camiones < 1) {
+    return sendJson(req, res, 400, { error: "Completa nombre, empresa, un teléfono válido y la cantidad de camiones." });
+  }
+  bucket.n += 1;
+  contactBuckets.set(ip, bucket);
+  fs.appendFileSync(CONTACTOS_FILE, `${JSON.stringify({ ...pedido, recibido: new Date().toISOString() })}\n`);
+  console.log(`Nuevo pedido de demo: ${pedido.empresa} (${pedido.camiones} camiones)`);
+  return sendJson(req, res, 200, { ok: true });
+}
+
 // --- archivos estáticos ----------------------------------------------------------
 
 function serveStatic(req, res, pathname) {
@@ -231,6 +269,7 @@ const server = http.createServer(async (req, res) => {
     const { pathname } = new URL(req.url, "http://localhost");
     if (pathname === "/api/incidentes/sync" && req.method === "POST") return await handleSync(req, res);
     if (pathname === "/api/incidentes/sms" && req.method === "POST") return await handleSms(req, res);
+    if (pathname === "/api/contacto" && req.method === "POST") return await handleContacto(req, res);
     if (pathname.startsWith("/api/")) return sendJson(req, res, 404, { error: "No existe" });
     if (req.method !== "GET" && req.method !== "HEAD") {
       return send(req, res, 405, "Método no permitido", "text/plain; charset=utf-8");

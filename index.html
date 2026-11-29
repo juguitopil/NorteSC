@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#1A1716">
-  <title>NorteSC · Del campo al cliente</title>
-  <meta name="description" content="NorteSC acompaña al chofer de los valles cruceños: derrumbes antes de salir, incidentes en la vía y el costo real del viaje con el diésel de hoy.">
+  <title>NorteSC · Despacha sin sorpresas</title>
+  <meta name="description" content="Plataforma para empresas de transporte y distribución en Santa Cruz: costo real de cada viaje con el diésel de hoy, cierres reportados por tus choferes y alertas de derrumbe. Funciona sin señal.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;900&family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -16,10 +16,11 @@
 
   <header class="barra">
     <a class="marca" href="#inicio" aria-label="NorteSC, inicio">NORTESC</a>
-    <nav class="barra-nav" aria-label="Paneles">
-      <a href="#sala-derrumbes">Derrumbes</a>
-      <a href="#sala-incidentes">Incidentes</a>
-      <a href="#sala-trayectorias">Trayectorias</a>
+    <nav class="barra-nav" aria-label="Secciones">
+      <a href="#sala-derrumbes">Producto</a>
+      <a href="#ahorro">Ahorro</a>
+      <a href="#planes">Planes</a>
+      <a href="#demo" class="barra-demo">Pedir demo</a>
     </nav>
   </header>
 
@@ -39,48 +40,53 @@
       </div>
 
       <header class="parada parada-inicio">
-        <p class="ceja">Ruta 7 · Comarapa → Santa Cruz · 241 km</p>
-        <h1 class="titulo-plantilla" data-letras>Del campo al cliente</h1>
+        <p class="ceja">Para empresas de transporte y distribución · Santa Cruz</p>
+        <h1 class="titulo-plantilla" data-letras>Despacha sin sorpresas</h1>
         <p class="bajada">
-          NorteSC acompaña al chofer desde que carga la cosecha en los valles hasta que la entrega
-          en la ciudad: revisa derrumbes antes de salir, avisa lo que pasa en la vía y calcula lo
-          que de verdad cuesta el viaje.
+          NorteSC le dice a tu despacho cuánto cuesta cada viaje con el diésel de hoy, qué tramos
+          están cerrados según tus propios choferes y cuánto pierdes en cada vuelta vacía.
+          Funciona en el celular del chofer, incluso sin señal.
         </p>
-        <p class="pista">Baja para recorrer la ruta <span aria-hidden="true">↓</span></p>
+        <div class="hero-acciones">
+          <a class="boton" href="#demo">Pedir una demo <span aria-hidden="true">→</span></a>
+          <a class="boton boton-linea" href="#planes">Ver planes</a>
+        </div>
+        <p class="pista">Baja para recorrer la Ruta 7 con tu flota <span aria-hidden="true">↓</span></p>
       </header>
 
       <article class="parada sala" id="sala-derrumbes" data-km="121">
         <p class="sala-km">km 121 · Samaipata · 1.651 m</p>
-        <h2 class="sala-titulo" data-letras>Antes de salir, mira el cerro</h2>
+        <h2 class="sala-titulo" data-letras>Antes de despachar, mira el cerro</h2>
         <p>
           El 18 de noviembre de 2025, entre 50 y 60 camiones de hortalizas de los valles no llegaron
-          a los mercados de Santa Cruz por derrumbes.
+          a los mercados de Santa Cruz por derrumbes. Un camión trancado sigue gastando diésel y la
+          carga se malogra.
         </p>
-        <p>El mapa usa el pronóstico de deslizamientos de la NASA para ayer, hoy y mañana.</p>
-        <a class="boton" href="paneles/derrumbes/">Ver mapa de derrumbes <span aria-hidden="true">→</span></a>
+        <p>Tu despacho ve el pronóstico de deslizamientos de la NASA para ayer, hoy y mañana antes de mandar la unidad.</p>
+        <a class="boton" href="paneles/derrumbes/">Probar el panel de derrumbes <span aria-hidden="true">→</span></a>
       </article>
 
       <article class="parada sala sala-der" id="sala-incidentes" data-km="184">
         <p class="sala-km">km 184 · La Angostura · 622 m</p>
-        <h2 class="sala-titulo" data-letras>Lo que ve un chofer, lo saben todos</h2>
+        <h2 class="sala-titulo" data-letras>Tus choferes ven el camino por ti</h2>
         <p>
-          Reporta un derrumbe, lodo o un bloqueo en dos toques. Sin señal, el reporte espera en el
-          teléfono y se envía solo; también puede salir por SMS.
+          Cada chofer reporta un derrumbe, lodo o un bloqueo en dos toques. Sin señal, el reporte
+          espera en el teléfono y se envía solo; también puede salir por SMS.
         </p>
-        <p>Cuando tres choferes distintos confirman lo mismo, el incidente pasa a confirmado.</p>
-        <a class="boton" href="paneles/incidentes/">Reportar un incidente <span aria-hidden="true">→</span></a>
+        <p>Cuando tres choferes distintos confirman lo mismo, el incidente pasa a confirmado y toda tu flota lo ve.</p>
+        <a class="boton" href="paneles/incidentes/">Probar el reporte de incidentes <span aria-hidden="true">→</span></a>
       </article>
 
       <article class="parada sala" id="sala-trayectorias" data-km="241">
         <p class="sala-km">km 241 · Santa Cruz · 426 m</p>
-        <h2 class="sala-titulo" data-letras>Al llegar, cuánto costó de verdad</h2>
+        <h2 class="sala-titulo" data-letras>Cuánto cuesta cada viaje, de verdad</h2>
         <dl class="cuenta">
           <div><dt>Camión 3 ejes con 16 t de tomate</dt><dd>241 km</dd></div>
           <div><dt>Diésel ida y vuelta, con cada subida</dt><dd>107 L</dd></div>
           <div><dt>Con el litro a Bs 20,57</dt><dd>Bs 2.200</dd></div>
         </dl>
-        <p>Además te dice el flete mínimo para no perder y cuánto cuesta volver vacío.</p>
-        <a class="boton" href="paneles/trayectorias/">Calcular mi viaje <span aria-hidden="true">→</span></a>
+        <p>Además te dice el flete mínimo para no perder y cuánto cuesta volver vacío, antes de aceptar la carga.</p>
+        <a class="boton" href="paneles/trayectorias/">Calcular un viaje <span aria-hidden="true">→</span></a>
       </article>
     </section>
 
@@ -104,6 +110,85 @@
         </li>
       </ol>
       <p class="surtidor-pie"><strong>+110 %</strong> en 66 días · Fuentes: Correo del Sur, El Diario, ANH.</p>
+    </section>
+
+    <!-- Ahorro: calculadora con números del propio modelo de consumo (panel de trayectorias) -->
+    <section class="ahorro" id="ahorro" aria-labelledby="ahorro-titulo">
+      <div class="seccion-cabeza">
+        <h2 id="ahorro-titulo" class="titulo-seccion">Una vuelta vacía paga 11 meses</h2>
+        <p>
+          Con el modelo de consumo de NorteSC, un camión de 3 ejes que vuelve vacío de Santa Cruz a
+          Comarapa gasta <strong>53 L de diésel: Bs 1.096</strong>, casi lo mismo que 11 meses del
+          plan Flota para ese camión. Mueve los controles con los números de tu flota.
+        </p>
+      </div>
+      <div class="ahorro-cuerpo">
+        <div class="ahorro-controles">
+          <label class="control">
+            <span>Camiones en tu flota <output data-out-camiones>10</output></span>
+            <input type="range" min="1" max="100" value="10" data-camiones>
+          </label>
+          <label class="control">
+            <span>Vueltas vacías que evitas por camión al mes <output data-out-vueltas>1</output></span>
+            <input type="range" min="0" max="4" step="0.5" value="1" data-vueltas>
+          </label>
+          <label class="control">
+            <span>Viajes al mes que no salen hacia un tramo cerrado <output data-out-cierres>2</output></span>
+            <input type="range" min="0" max="20" value="2" data-cierres>
+          </label>
+        </div>
+        <dl class="ahorro-resultado" aria-live="polite">
+          <div><dt>Ahorro en diésel al mes</dt><dd data-ahorro>Bs 0</dd></div>
+          <div><dt>Plan Flota al mes</dt><dd data-plan>Bs 0</dd></div>
+          <div class="ahorro-veces"><dt>Lo que vuelve por cada boliviano</dt><dd data-veces>0×</dd></div>
+        </dl>
+      </div>
+      <p class="ahorro-nota">
+        Ejemplo con la ruta de los valles (241 km, diésel a Bs 20,57). Un viaje que no sale hacia un
+        tramo cerrado se cuenta como 6 h de motor en ralentí evitadas (≈ 2 L/h). No incluye la carga
+        que se salva ni el tiempo del chofer. El ahorro real depende de tu operación.
+      </p>
+    </section>
+
+    <section class="planes" id="planes" aria-labelledby="planes-titulo">
+      <div class="seccion-cabeza">
+        <h2 id="planes-titulo" class="titulo-seccion">Planes</h2>
+        <p>Sin equipos GPS que instalar: funciona en el celular que el chofer ya tiene. Precios de lanzamiento para el piloto en Santa Cruz.</p>
+      </div>
+      <div class="planes-lista">
+        <article class="plan">
+          <h3>Chofer</h3>
+          <p class="plan-precio"><b>Gratis</b></p>
+          <ul>
+            <li>Reportar incidentes en 2 toques, también sin señal</li>
+            <li>Consulta rápida de derrumbes</li>
+            <li>Calcular el costo de un viaje</li>
+          </ul>
+          <a class="boton boton-linea" href="paneles/incidentes/">Usar ahora</a>
+        </article>
+        <article class="plan plan-destacado">
+          <p class="plan-etiqueta">Para empresas con flota</p>
+          <h3>Flota</h3>
+          <p class="plan-precio"><b>Bs 99</b> por camión al mes</p>
+          <ul>
+            <li>Todo lo del plan Chofer para cada unidad</li>
+            <li>Costo real y flete mínimo por viaje, con el diésel del día</li>
+            <li>Alertas de cierres confirmados por tus propios choferes</li>
+            <li>Historial de viajes vacíos y de lo que costaron</li>
+          </ul>
+          <a class="boton" href="#demo">Pedir una demo <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="plan">
+          <h3>Empresa</h3>
+          <p class="plan-precio"><b>A medida</b></p>
+          <ul>
+            <li>Para acopiadoras, agroindustrias y distribuidoras grandes</li>
+            <li>Conexión con tu sistema de despacho (API)</li>
+            <li>Rutas y productos propios, reportes mensuales</li>
+          </ul>
+          <a class="boton boton-linea" href="#demo">Hablemos</a>
+        </article>
+      </div>
     </section>
 
     <section class="voces" aria-labelledby="voces-titulo">
@@ -310,11 +395,27 @@
         </button>
       </div>
     </section>
+
+    <section class="demo" id="demo" aria-labelledby="demo-titulo">
+      <div class="seccion-cabeza">
+        <h2 id="demo-titulo" class="titulo-seccion">Prueba NorteSC con tu flota</h2>
+        <p>Te mostramos el costo real de tus rutas más frecuentes con tus propios camiones. La demo dura 30 minutos y no te compromete a nada.</p>
+      </div>
+      <form class="demo-form" data-demo-form novalidate>
+        <label class="campo"><span>Tu nombre</span><input name="nombre" autocomplete="name" required maxlength="80"></label>
+        <label class="campo"><span>Empresa</span><input name="empresa" autocomplete="organization" required maxlength="100"></label>
+        <label class="campo"><span>WhatsApp o teléfono</span><input name="telefono" type="tel" inputmode="tel" autocomplete="tel" required maxlength="30"></label>
+        <label class="campo"><span>Camiones en tu flota</span><input name="camiones" type="number" inputmode="numeric" min="1" max="5000" required></label>
+        <label class="campo campo-ancho"><span>¿Qué rutas haces más? <small>(opcional)</small></span><input name="rutas" maxlength="200" placeholder="Ej. Comarapa – Santa Cruz, Santa Cruz – Arica"></label>
+        <button type="submit" class="boton" data-demo-enviar>Pedir mi demo <span aria-hidden="true">→</span></button>
+        <p class="demo-estado" data-demo-estado role="status" aria-live="polite"></p>
+      </form>
+    </section>
   </main>
 
   <footer class="pie">
     <span class="marca">NORTESC</span>
-    <p>Hackathon Regional Santa Cruz 2026 · Reto 1: del campo al cliente.</p>
+    <p>Santa Cruz, Bolivia · Prototipo presentado en el Hackathon Regional Santa Cruz 2026 (Reto 1: del campo al cliente).</p>
     <p class="pie-fuentes">
       Relieve: Terrain Tiles de Mapzen (SRTM) en AWS Open Data · Carretera: © colaboradores de OpenStreetMap ·
       Deslizamientos: NASA LHASA.

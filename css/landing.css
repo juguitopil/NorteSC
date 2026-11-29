@@ -74,8 +74,9 @@ a { color: inherit; }
 
 .barra > * { pointer-events: auto; }
 
-/* El logo se invierte solo sobre las secciones claras. */
-.barra .marca { mix-blend-mode: difference; }
+/* Sobre las secciones claras (planes, voces) el logo pasa a asfalto. */
+.barra .marca { transition: color 0.25s ease; }
+.barra-clara .barra .marca { color: var(--asfalto); }
 
 .marca {
   font-family: var(--plantilla);
@@ -553,10 +554,274 @@ a { color: inherit; }
   vertical-align: -0.2rem;
 }
 
+/* --- Llamados a la acción ---------------------------------------------------------------- */
+.hero-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  align-items: center;
+}
+
+.hero-acciones .boton { margin-top: 1.4rem; }
+
+.boton-linea {
+  color: var(--polvo);
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--polvo);
+  clip-path: none;
+  padding-right: 1.3rem;
+}
+
+.boton-linea:hover { color: var(--asfalto); background: var(--polvo); }
+
+.barra-nav a.barra-demo { background: var(--linea); color: var(--asfalto); }
+.barra-nav a.barra-demo:hover { background: var(--polvo-claro); }
+
+.seccion-cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+  max-width: 76rem;
+  margin: 0 auto 2.5rem;
+}
+
+.seccion-cabeza p { max-width: 30rem; margin: 0; }
+
+/* --- Ahorro (asfalto) ------------------------------------------------------------------- */
+.ahorro {
+  position: relative;
+  z-index: 2;
+  padding: clamp(4rem, 10vw, 8rem) clamp(1rem, 4vw, 3rem);
+  background: var(--asfalto);
+  border-top: 6px solid var(--linea);
+}
+
+.ahorro .titulo-seccion { color: var(--polvo); }
+.ahorro strong { color: var(--linea); }
+
+.ahorro-cuerpo {
+  max-width: 76rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+}
+
+.ahorro-controles { display: grid; gap: 1.6rem; }
+
+.control { display: grid; gap: 0.6rem; }
+
+.control span {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.98rem;
+}
+
+.control output {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--linea);
+}
+
+.control input[type="range"] {
+  width: 100%;
+  height: 32px;
+  accent-color: var(--linea);
+  cursor: pointer;
+}
+
+.ahorro-resultado {
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.ahorro-resultado div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+  background: var(--asfalto-2);
+  border-left: 4px solid var(--laterita);
+}
+
+.ahorro-resultado dt { color: var(--tinta-suave); }
+
+.ahorro-resultado dd {
+  margin: 0;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: clamp(1.3rem, 2.6vw, 1.9rem);
+  color: var(--polvo);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.ahorro-resultado .ahorro-veces { border-left-color: var(--linea); }
+.ahorro-resultado .ahorro-veces dd { color: var(--linea); font-size: clamp(1.8rem, 4vw, 2.8rem); }
+
+.ahorro-nota {
+  max-width: 76rem;
+  margin: 1.6rem auto 0;
+  font-size: 0.82rem;
+  color: var(--tinta-suave);
+}
+
+/* --- Planes (polvo claro) ---------------------------------------------------------------- */
+.planes {
+  position: relative;
+  z-index: 2;
+  padding: clamp(4rem, 10vw, 8rem) clamp(1rem, 4vw, 3rem);
+  background: var(--polvo-claro);
+  color: var(--asfalto);
+}
+
+.planes-lista {
+  max-width: 76rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.6rem);
+  align-items: stretch;
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  padding: 1.6rem 1.4rem;
+  background: #fffaf2;
+  border: 2px solid var(--asfalto);
+  box-shadow: 6px 6px 0 var(--asfalto);
+}
+
+.plan h3 {
+  margin: 0;
+  font-family: var(--plantilla);
+  font-weight: 900;
+  font-size: 2.4rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.plan-etiqueta {
+  align-self: flex-start;
+  margin: -0.4rem 0 0.8rem;
+  padding: 0.2rem 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--linea);
+}
+
+.plan-precio { margin: 0.8rem 0 1rem; font-size: 0.95rem; }
+
+.plan-precio b {
+  font-family: var(--mono);
+  font-size: 2rem;
+  color: var(--laterita);
+}
+
+.plan ul {
+  flex: 1;
+  margin: 0 0 1.2rem;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.plan li {
+  padding-left: 1.2rem;
+  position: relative;
+}
+
+.plan li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.55rem;
+  height: 3px;
+  background: var(--laterita);
+}
+
+.plan .boton { align-self: flex-start; margin-top: 0; }
+.plan .boton-linea { color: var(--asfalto); box-shadow: inset 0 0 0 2px var(--asfalto); }
+.plan .boton-linea:hover { color: var(--polvo-claro); background: var(--asfalto); }
+
+.plan-destacado {
+  background: var(--asfalto);
+  color: var(--polvo);
+  box-shadow: 6px 6px 0 var(--laterita);
+}
+
+.plan-destacado .plan-etiqueta { color: var(--asfalto); }
+.plan-destacado .plan-precio b { color: var(--linea); }
+.plan-destacado li::before { background: var(--linea); }
+
+/* --- Demo (asfalto) ------------------------------------------------------------------------ */
+.demo {
+  position: relative;
+  z-index: 2;
+  padding: clamp(4rem, 10vw, 8rem) clamp(1rem, 4vw, 3rem);
+  background: var(--asfalto-2);
+}
+
+.demo-form {
+  max-width: 76rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+  align-items: end;
+}
+
+.campo { display: grid; gap: 0.35rem; }
+.campo span { font-size: 0.9rem; color: var(--tinta-suave); }
+.campo small { color: var(--tinta-suave); }
+.campo-ancho { grid-column: 1 / -1; }
+
+.campo input {
+  width: 100%;
+  min-height: 50px;
+  padding: 0.6rem 0.8rem;
+  font: inherit;
+  color: var(--polvo-claro);
+  background: var(--asfalto);
+  border: 2px solid rgba(233, 211, 180, 0.25);
+  border-radius: 0;
+}
+
+.campo input:focus { border-color: var(--linea); outline: none; }
+.campo input[aria-invalid="true"] { border-color: #ef5b4c; }
+
+.demo-form .boton { justify-self: start; margin-top: 0.5rem; border: 0; cursor: pointer; font-family: inherit; }
+.demo-form .boton:disabled { opacity: 0.6; cursor: progress; }
+
+.demo-estado {
+  grid-column: 1 / -1;
+  min-height: 1.4rem;
+  margin: 0;
+  font-weight: 600;
+}
+
+.demo-estado.ok { color: var(--linea); }
+.demo-estado.error { color: #ff8a7a; }
+
 /* --- Voces de la ruta (polvo) ------------------------------------------------------------ */
 .voces {
   position: relative;
   z-index: 2;
+  overflow-x: clip; /* las credenciales giradas no deben generar scroll lateral */
   padding: clamp(4rem, 10vw, 8rem) clamp(1rem, 4vw, 3rem);
   background: var(--polvo);
   color: var(--asfalto);
@@ -701,6 +966,8 @@ a { color: inherit; }
 /* --- Responsive --------------------------------------------------------------------- */
 @media (max-width: 900px) {
   .credenciales { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ahorro-cuerpo, .planes-lista { grid-template-columns: 1fr; }
+  .demo-form { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 640px) {
@@ -723,7 +990,7 @@ a { color: inherit; }
 }
 
 @media (max-width: 420px) {
-  .credenciales { grid-template-columns: 1fr; }
+  .credenciales { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
