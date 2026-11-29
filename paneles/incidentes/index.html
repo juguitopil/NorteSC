@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1a1716">
+  <title>NorteSC · Reportes de Incidentes</title>
+  <!-- Sin fuentes ni librerías externas: el panel pesa pocos KB para zonas con poca señal. -->
+  <link rel="stylesheet" href="../../css/incidentes.css">
+</head>
+<body>
+  <header class="inc-top">
+    <a class="back" href="../../index.html" aria-label="Volver a la entrada principal">←</a>
+    <h1>Incidentes en ruta</h1>
+    <span class="net local" data-net role="status">…</span>
+  </header>
+
+  <main class="inc-main">
+    <section class="card" aria-label="Mi tramo">
+      <div class="route-head">
+        <select data-route aria-label="Mi tramo"></select>
+        <button type="button" class="btn icon" data-reverse title="Cambiar sentido del viaje" aria-label="Cambiar sentido del viaje">⇄</button>
+      </div>
+      <svg class="strip" data-strip viewBox="0 0 480 100" role="img" aria-label="Línea del tramo con incidentes y tu posición"></svg>
+      <div class="loc-row">
+        <p class="loc" data-loc>Buscando GPS…</p>
+        <button type="button" class="link-btn" data-gps hidden>Reintentar GPS</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="reportar-title">
+      <h2 id="reportar-title" data-step-title>¿Qué hay en la vía?</h2>
+      <div class="types" data-types role="group" aria-label="Tipo de incidente"></div>
+
+      <div class="step2" data-step2 hidden>
+        <div class="sev" data-sev role="group" aria-label="¿Se puede pasar?"></div>
+        <input class="note" data-note maxlength="80" autocomplete="off" placeholder="Nota (opcional)" aria-label="Nota corta" hidden>
+        <div class="step2-foot">
+          <button type="button" class="link-btn" data-cancel>← Cambiar</button>
+          <button type="button" class="link-btn" data-note-toggle>+ Nota</button>
+        </div>
+      </div>
+
+      <p class="feedback" data-feedback aria-live="polite"></p>
+
+      <details class="sms" data-sms hidden>
+        <summary>Sin señal: enviar por SMS</summary>
+        <code class="sms-code" data-sms-code></code>
+        <div class="actions">
+          <button type="button" class="btn small" data-sms-copy>Copiar</button>
+          <a class="btn small" data-sms-link hidden>Abrir SMS</a>
+        </div>
+      </details>
+    </section>
+
+    <section class="card" aria-labelledby="lista-title">
+      <div class="list-head">
+        <h2 id="lista-title">En tu tramo</h2>
+        <span class="badge" data-count></span>
+      </div>
+      <ol class="incidents" data-list></ol>
+      <p class="empty" data-empty>Sin incidentes. ¡Buen viaje!</p>
+    </section>
+
+    <details class="card more">
+      <summary>Más opciones</summary>
+      <label class="check"><input type="checkbox" data-nasa> Contrastar derrumbes con NASA (≈1 KB)</label>
+      <label class="check"><input type="checkbox" data-auto> Actualizar cada 3 min</label>
+      <div class="actions wrap">
+        <button type="button" class="btn small" data-sync>Sincronizar</button>
+        <button type="button" class="btn small" data-demo>Simular choferes</button>
+        <button type="button" class="btn small" data-demo-clear hidden>Quitar simulación</button>
+      </div>
+      <p class="muted" data-outside></p>
+      <p class="muted" data-bytes></p>
+      <h3>¿Cómo sabemos si es real?</h3>
+      <ul class="how">
+        <li>Cada teléfono cuenta una vez. 1 chofer = <b>Sin confirmar</b>, 2 = <b>Probable</b>, 3 = <b>Confirmado</b>.</li>
+        <li>“Ya no está” baja la confianza, y los reportes viejos pierden peso.</li>
+        <li>En derrumbes, el riesgo que marca NASA LHASA también suma.</li>
+      </ul>
+    </details>
+  </main>
+
+  <script>
+    // Número de la pasarela SMS de la central (ej. "+59170000000"). Vacío = solo copiar código.
+    window.NORTE_SMS_NUMBER = "";
+  </script>
+  <script src="../../js/iconos.js"></script>
+  <script src="../../js/red.js"></script>
+  <script src="../../js/incidentes/core.js"></script>
+  <script src="../../js/incidentes/store.js"></script>
+  <script src="../../js/incidentes/app.js"></script>
+</body>
+</html>

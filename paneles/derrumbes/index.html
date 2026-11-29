@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1a1716">
+  <title>NorteSC · Derrumbes</title>
+  <!-- Sin fuentes externas. Leaflet y el mapa se cargan solo con buena señal o si el chofer lo pide. -->
+  <link rel="stylesheet" href="../../css/app.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <a class="back" href="../../index.html" aria-label="Volver a la entrada principal">←</a>
+      <h1 class="brand">Derrumbes</h1>
+      <p class="topbar-sub">Bolivia · NASA LHASA</p>
+      <span class="red" data-red role="status"></span>
+      <button type="button" class="topbar-btn" data-modo hidden>Consulta rápida</button>
+    </header>
+
+    <section class="rapido" data-rapido hidden aria-labelledby="rapido-titulo">
+      <div class="rapido-card">
+        <h2 id="rapido-titulo">Consulta rápida</h2>
+        <p class="lead">Riesgo de derrumbe de ayer, hoy y mañana en un lugar. Gasta ≈ 3 KB por consulta.</p>
+
+        <button type="button" class="rapido-gps" data-gps-rapido> Mi ubicación (GPS)</button>
+
+        <p class="rapido-grupo">Valles cruceños</p>
+        <div class="places" data-lugares-valles></div>
+        <p class="rapido-grupo">Otras zonas</p>
+        <div class="places" data-lugares-capitales></div>
+
+        <p class="status" data-estado-rapido aria-live="polite"></p>
+
+        <section class="reading" data-lectura hidden aria-live="polite">
+          <p class="reading-place" data-lectura-lugar></p>
+          <p class="reading-value" data-lectura-valor>—</p>
+          <p class="reading-band" data-lectura-banda></p>
+          <dl class="day-compare">
+            <div><dt>Ayer</dt><dd data-lectura-ayer>—</dd></div>
+            <div><dt>Hoy</dt><dd data-lectura-hoy>—</dd></div>
+            <div><dt>Mañana</dt><dd data-lectura-manana>—</dd></div>
+          </dl>
+          <p class="delta" data-lectura-nota></p>
+        </section>
+
+        <div class="historial" data-historial hidden>
+          <h3>Últimas consultas <small>(se ven sin señal)</small></h3>
+          <ul data-historial-lista></ul>
+        </div>
+
+        <button type="button" class="cargar-mapa" data-cargar-mapa> Cargar mapa completo (≈ 2 MB)</button>
+        <p class="sources-line">
+          Datos: <a href="https://landslides.nasa.gov/" target="_blank" rel="noreferrer">NASA LHASA</a>.
+          En zonas llanas NASA no calcula riesgo.
+        </p>
+      </div>
+    </section>
+
+    <div class="workspace" data-mapa hidden>
+      <div class="geo-map-frame">
+        <div id="map" class="geo-map" role="application" aria-label="Mapa OpenStreetMap de Bolivia"></div>
+      </div>
+      <aside class="panel" id="panel">
+        <nav id="function-nav" aria-label="Funciones" hidden></nav>
+        <div id="function-stage"></div>
+      </aside>
+    </div>
+  </div>
+  <script>window.NORTE_ASSET = "../../"; window.NORTE_LAZY = true;</script>
+  <script src="../../js/iconos.js"></script>
+  <script src="../../js/red.js"></script>
+  <script src="../../js/functions/lhasa.js"></script>
+  <script src="../../js/functions/derrumbes-rapido.js"></script>
+</body>
+</html>

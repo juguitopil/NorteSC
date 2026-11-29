@@ -1,11 +1,330 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1A1716">
+  <title>NorteSC · Del campo al cliente</title>
+  <meta name="description" content="NorteSC acompaña al chofer de los valles cruceños: derrumbes antes de salir, incidentes en la vía y el costo real del viaje con el diésel de hoy.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;900&family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/landing.css">
 </head>
 <body>
-    <h1>Hello, World!</h1>
+  <a class="saltar" href="#sala-derrumbes">Ir a los paneles</a>
+
+  <header class="barra">
+    <a class="marca" href="#inicio" aria-label="NorteSC, inicio">NORTESC</a>
+    <nav class="barra-nav" aria-label="Paneles">
+      <a href="#sala-derrumbes">Derrumbes</a>
+      <a href="#sala-incidentes">Incidentes</a>
+      <a href="#sala-trayectorias">Trayectorias</a>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <!-- Recorrido 3D por la Ruta 7 real: el scroll mueve el camión de Comarapa a Santa Cruz -->
+    <section class="viaje" data-viaje aria-label="Recorrido por la Ruta 7, de Comarapa a Santa Cruz">
+      <div class="escenario" aria-hidden="true">
+        <canvas class="escena" data-escena></canvas>
+        <div class="etiquetas" data-etiquetas></div>
+        <div class="perfil-plano" data-perfil-plano hidden></div>
+        <div class="tablero" data-tablero>
+          <span class="tablero-km"><b data-km>000</b><i>km</i></span>
+          <span class="tablero-dato"><b data-alt>1.836</b> m s.n.m.</span>
+          <span class="tablero-dato" data-lugar>Comarapa</span>
+          <span class="tablero-barra"><i data-avance></i></span>
+        </div>
+      </div>
+
+      <header class="parada parada-inicio">
+        <p class="ceja">Ruta 7 · Comarapa → Santa Cruz · 241 km</p>
+        <h1 class="titulo-plantilla" data-letras>Del campo al cliente</h1>
+        <p class="bajada">
+          NorteSC acompaña al chofer desde que carga la cosecha en los valles hasta que la entrega
+          en la ciudad: revisa derrumbes antes de salir, avisa lo que pasa en la vía y calcula lo
+          que de verdad cuesta el viaje.
+        </p>
+        <p class="pista">Baja para recorrer la ruta <span aria-hidden="true">↓</span></p>
+      </header>
+
+      <article class="parada sala" id="sala-derrumbes" data-km="121">
+        <p class="sala-km">km 121 · Samaipata · 1.651 m</p>
+        <h2 class="sala-titulo" data-letras>Antes de salir, mira el cerro</h2>
+        <p>
+          El 18 de noviembre de 2025, entre 50 y 60 camiones de hortalizas de los valles no llegaron
+          a los mercados de Santa Cruz por derrumbes.
+        </p>
+        <p>El mapa usa el pronóstico de deslizamientos de la NASA para ayer, hoy y mañana.</p>
+        <a class="boton" href="paneles/derrumbes/">Ver mapa de derrumbes <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="parada sala sala-der" id="sala-incidentes" data-km="184">
+        <p class="sala-km">km 184 · La Angostura · 622 m</p>
+        <h2 class="sala-titulo" data-letras>Lo que ve un chofer, lo saben todos</h2>
+        <p>
+          Reporta un derrumbe, lodo o un bloqueo en dos toques. Sin señal, el reporte espera en el
+          teléfono y se envía solo; también puede salir por SMS.
+        </p>
+        <p>Cuando tres choferes distintos confirman lo mismo, el incidente pasa a confirmado.</p>
+        <a class="boton" href="paneles/incidentes/">Reportar un incidente <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="parada sala" id="sala-trayectorias" data-km="241">
+        <p class="sala-km">km 241 · Santa Cruz · 426 m</p>
+        <h2 class="sala-titulo" data-letras>Al llegar, cuánto costó de verdad</h2>
+        <dl class="cuenta">
+          <div><dt>Camión 3 ejes con 16 t de tomate</dt><dd>241 km</dd></div>
+          <div><dt>Diésel ida y vuelta, con cada subida</dt><dd>107 L</dd></div>
+          <div><dt>Con el litro a Bs 20,57</dt><dd>Bs 2.200</dd></div>
+        </dl>
+        <p>Además te dice el flete mínimo para no perder y cuánto cuesta volver vacío.</p>
+        <a class="boton" href="paneles/trayectorias/">Calcular mi viaje <span aria-hidden="true">→</span></a>
+      </article>
+    </section>
+
+    <section class="surtidor" aria-labelledby="surtidor-titulo">
+      <div class="surtidor-cabeza">
+        <h2 id="surtidor-titulo" class="titulo-seccion">El litro de diésel, en 66 días</h2>
+        <p>Con el diésel así, cada desvío, cada espera y cada vuelta vacía pesa el doble.</p>
+      </div>
+      <ol class="precios">
+        <li>
+          <time datetime="2026-09-18">Hasta el 18 sep 2026</time>
+          <span class="visor">Bs <b data-cuenta="9.80">9,80</b></span>
+        </li>
+        <li>
+          <time datetime="2026-09-19">19 sep 2026</time>
+          <span class="visor">Bs <b data-cuenta="17.95">17,95</b></span>
+        </li>
+        <li>
+          <time datetime="2026-11-24">24 nov 2026</time>
+          <span class="visor visor-hoy">Bs <b data-cuenta="20.57">20,57</b></span>
+        </li>
+      </ol>
+      <p class="surtidor-pie"><strong>+110 %</strong> en 66 días · Fuentes: Correo del Sur, El Diario, ANH.</p>
+    </section>
+
+    <section class="voces" aria-labelledby="voces-titulo">
+      <div class="voces-cabeza">
+        <h2 id="voces-titulo" class="titulo-seccion">Voces de la ruta</h2>
+        <p>Toca a cada uno para escuchar lo que cuenta.</p>
+      </div>
+      <div class="credenciales">
+        <button type="button" class="credencial" data-character="lucho">
+          <span class="ojal" aria-hidden="true"></span>
+          <span class="cred-foto"><svg class="cred-svg" viewBox="0 0 220 205" aria-hidden="true">
+              <!-- Fondo motivo aguayo -->
+              <rect x="0" y="176" width="220" height="29" fill="#121520"/>
+              <line x1="0" y1="176" x2="220" y2="176" stroke="#cbd931" stroke-width="2" stroke-dasharray="10 8"/>
+              <g class="anim-bob">
+                <!-- Brazo derecho saludando -->
+                <g class="anim-wave">
+                  <path d="M148,125 Q176,105 174,84" stroke="#e06a2c" stroke-width="16" stroke-linecap="round" fill="none"/>
+                  <circle cx="174" cy="80" r="8" fill="#d99f73"/>
+                </g>
+                <!-- Torso con camisa y chaleco reflectivo de chofer -->
+                <rect x="72" y="114" width="76" height="64" rx="14" fill="#324666"/>
+                <path d="M76,115 L100,115 L100,178 L74,178 Z" fill="#e06a2c"/>
+                <path d="M120,115 L144,115 L146,178 L120,178 Z" fill="#e06a2c"/>
+                <!-- Bandas reflectivas lima -->
+                <rect x="75" y="142" width="25" height="6" fill="#cbd931"/>
+                <rect x="120" y="142" width="25" height="6" fill="#cbd931"/>
+                <!-- Bufanda para madrugada en Los Valles -->
+                <path d="M88,110 Q110,124 132,110 L127,128 Q110,136 93,128 Z" fill="#d52b1e"/>
+                <rect x="115" y="122" width="11" height="26" rx="3" fill="#f9e300"/>
+                <!-- Volante/termo en mano izquierda -->
+                <circle cx="62" cy="144" r="16" fill="none" stroke="#a6aab8" stroke-width="4"/>
+                <line x1="48" y1="144" x2="76" y2="144" stroke="#a6aab8" stroke-width="3"/>
+                <circle cx="66" cy="144" r="7" fill="#d99f73"/>
+                <!-- Cabeza -->
+                <circle cx="110" cy="82" r="28" fill="#d99f73"/>
+                <!-- Ojos animados -->
+                <g class="anim-blink">
+                  <circle cx="99" cy="80" r="3.4" fill="#151722"/>
+                  <circle cx="121" cy="80" r="3.4" fill="#151722"/>
+                </g>
+                <!-- Bigote y sonrisa -->
+                <path d="M97,91 Q110,86 123,91" stroke="#2c221e" stroke-width="4" stroke-linecap="round" fill="none"/>
+                <path class="anim-mouth" d="M103,97 Q110,103 117,97" stroke="#151722" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <!-- Gorra de chofer boliviano -->
+                <g class="anim-hat">
+                  <path d="M80,68 Q110,40 140,68 Z" fill="#1d2b48"/>
+                  <path d="M78,68 L152,72 Q140,78 78,72 Z" fill="#0f172a"/>
+                  <!-- Escudo tricolor en la gorra -->
+                  <rect x="103" y="54" width="14" height="3" fill="#d52b1e"/>
+                  <rect x="103" y="57" width="14" height="3" fill="#f9e300"/>
+                  <rect x="103" y="60" width="14" height="3" fill="#007934"/>
+                </g>
+              </g>
+            </svg></span>
+          <span class="cred-rol">Chofer · ruta larga</span>
+          <span class="cred-nombre">Don Lucho</span>
+          <span class="cred-dice" data-speech-for="lucho" aria-live="polite">“Con el diésel a Bs 20,57 reviso derrumbes antes de salir para no quedar trancado.”</span>
+        </button>
+        <button type="button" class="credencial" data-character="tito">
+          <span class="ojal" aria-hidden="true"></span>
+          <span class="cred-foto"><svg class="cred-svg" viewBox="0 0 220 205" aria-hidden="true">
+              <rect x="0" y="176" width="220" height="29" fill="#121520"/>
+              <line x1="0" y1="176" x2="220" y2="176" stroke="#2a9d8f" stroke-width="2" stroke-dasharray="8 6"/>
+              <g class="anim-bob-delay">
+                <!-- Brazo con radio/alerta -->
+                <g class="anim-wave">
+                  <path d="M148,128 Q170,115 170,96" stroke="#2a9d8f" stroke-width="15" stroke-linecap="round" fill="none"/>
+                  <rect x="163" y="70" width="16" height="26" rx="4" fill="#151722" stroke="#cbd931" stroke-width="1.5"/>
+                  <line x1="171" y1="70" x2="171" y2="58" stroke="#cbd931" stroke-width="2"/>
+                  <circle class="anim-beacon" cx="171" cy="57" r="4" fill="#e06a2c"/>
+                  <circle cx="169" cy="95" r="7" fill="#d0946a"/>
+                </g>
+                <!-- Torso con polo verde y chaleco -->
+                <rect x="74" y="114" width="72" height="64" rx="14" fill="#1e623f"/>
+                <path d="M78,115 L100,115 L100,178 L76,178 Z" fill="#cbd931"/>
+                <path d="M120,115 L142,115 L144,178 L120,178 Z" fill="#cbd931"/>
+                <rect x="104" y="128" width="12" height="10" rx="2" fill="#151722"/>
+                <!-- Mano izquierda -->
+                <path d="M74,126 Q56,142 64,158" stroke="#1e623f" stroke-width="14" stroke-linecap="round" fill="none"/>
+                <circle cx="64" cy="159" r="7" fill="#d0946a"/>
+                <!-- Cabeza -->
+                <circle cx="110" cy="82" r="27" fill="#d0946a"/>
+                <g class="anim-blink">
+                  <circle cx="100" cy="81" r="3.3" fill="#151722"/>
+                  <circle cx="120" cy="81" r="3.3" fill="#151722"/>
+                </g>
+                <path class="anim-mouth" d="M101,94 Q110,102 119,94" stroke="#151722" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+                <!-- Gorra de despacho hacia un lado -->
+                <g class="anim-hat">
+                  <path d="M82,68 Q110,43 138,68 Z" fill="#d52b1e"/>
+                  <path d="M74,68 L130,68 L124,73 L70,71 Z" fill="#151722"/>
+                  <circle cx="110" cy="57" r="4" fill="#f9e300"/>
+                </g>
+              </g>
+            </svg></span>
+          <span class="cred-rol">Chofer · alertas</span>
+          <span class="cred-nombre">Tito</span>
+          <span class="cred-dice" data-speech-for="tito" aria-live="polite">“¡Atención flota! Si veo agua o piedra en la ruta, lo subo al panel de incidentes.”</span>
+        </button>
+        <button type="button" class="credencial" data-character="camba">
+          <span class="ojal" aria-hidden="true"></span>
+          <span class="cred-foto"><svg class="cred-svg" viewBox="0 0 220 205" aria-hidden="true">
+              <!-- Fondo campo cruceño -->
+              <rect x="0" y="170" width="220" height="35" fill="#1b4332"/>
+              <g class="anim-bob">
+                <!-- Brazo derecho saludando -->
+                <g class="anim-wave">
+                  <path d="M148,125 Q176,106 176,84" stroke="#f6f8d4" stroke-width="15" stroke-linecap="round" fill="none"/>
+                  <circle cx="176" cy="80" r="8" fill="#d79b70"/>
+                </g>
+                <!-- Camisa guayabera blanca cruceña -->
+                <rect x="72" y="112" width="76" height="64" rx="14" fill="#f6f8d4"/>
+                <line x1="110" y1="116" x2="110" y2="174" stroke="#cbd5e1" stroke-width="2"/>
+                <rect x="82" y="132" width="16" height="16" rx="2" fill="none" stroke="#007934" stroke-width="1.5"/>
+                <rect x="122" y="132" width="16" height="16" rx="2" fill="none" stroke="#007934" stroke-width="1.5"/>
+                <!-- Pañoleta verde-blanco-verde / roja cruceña al cuello -->
+                <path d="M90,112 L110,129 L130,112 Z" fill="#d52b1e"/>
+                <path d="M96,112 L110,124 L124,112 Z" fill="#007934"/>
+                <!-- Caja de cosecha cruceña (naranjas, maíz, tomate) -->
+                <g transform="translate(36, 134)">
+                  <rect x="0" y="10" width="46" height="26" rx="4" fill="#a46635" stroke="#f6f8d4" stroke-width="1.2"/>
+                  <circle cx="13" cy="9" r="7" fill="#e06a2c"/>
+                  <circle cx="26" cy="7" r="7.5" fill="#f9e300"/>
+                  <circle cx="37" cy="10" r="6.5" fill="#d52b1e"/>
+                  <path d="M22,2 Q26,-4 31,2" stroke="#007934" stroke-width="2.5" fill="none"/>
+                </g>
+                <!-- Cabeza -->
+                <circle cx="110" cy="82" r="27" fill="#d79b70"/>
+                <g class="anim-blink">
+                  <circle cx="100" cy="81" r="3.3" fill="#151722"/>
+                  <circle cx="120" cy="81" r="3.3" fill="#151722"/>
+                </g>
+                <path class="anim-mouth" d="M100,94 Q110,103 120,94" stroke="#151722" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+                <!-- Sombrero de Saó Cruceño con cinta verde-blanco-verde -->
+                <g class="anim-hat">
+                  <ellipse cx="110" cy="64" rx="48" ry="10" fill="#e8c872" stroke="#b58938" stroke-width="1.5"/>
+                  <path d="M84,63 Q88,36 110,36 Q132,36 136,63 Z" fill="#f2d586" stroke="#b58938" stroke-width="1.5"/>
+                  <rect x="85" y="55" width="50" height="3" fill="#007934"/>
+                  <rect x="85" y="58" width="50" height="2.5" fill="#ffffff"/>
+                  <rect x="85" y="60.5" width="50" height="2.5" fill="#007934"/>
+                </g>
+              </g>
+            </svg></span>
+          <span class="cred-rol">Productor · Santa Cruz</span>
+          <span class="cred-nombre">Don Severo</span>
+          <span class="cred-dice" data-speech-for="camba" aria-live="polite">“¡Pahuichi y cosecha fresca! Hay que calcular la ruta para llegar sin merma.”</span>
+        </button>
+        <button type="button" class="credencial" data-character="colla">
+          <span class="ojal" aria-hidden="true"></span>
+          <span class="cred-foto"><svg class="cred-svg" viewBox="0 0 220 205" aria-hidden="true">
+              <!-- Fondo andino -->
+              <polygon points="0,178 55,140 120,178" fill="#24304a" opacity="0.65"/>
+              <rect x="0" y="176" width="220" height="29" fill="#1b2438"/>
+              <g class="anim-bob-delay">
+                <!-- Brazo derecho saludando -->
+                <g class="anim-wave">
+                  <path d="M148,128 Q174,108 174,86" stroke="#d52b1e" stroke-width="15" stroke-linecap="round" fill="none"/>
+                  <circle cx="174" cy="82" r="8" fill="#cc8f66"/>
+                </g>
+                <!-- Poncho Andino rojo con franjas de aguayo -->
+                <path d="M110,104 L162,168 L58,168 Z" fill="#c1272d"/>
+                <path d="M84,138 L136,138 L143,147 L77,147 Z" fill="#f9e300"/>
+                <path d="M72,152 L148,152 L154,160 L66,160 Z" fill="#2a9d8f"/>
+                <path d="M64,161 L156,161 L161,168 L59,168 Z" fill="#d92b7a"/>
+                <!-- Bulto/Q'epi de aguayo con papa y quinua -->
+                <g transform="translate(32, 134)">
+                  <ellipse cx="22" cy="24" rx="20" ry="16" fill="#d92b7a" stroke="#f9e300" stroke-width="2"/>
+                  <path d="M8,22 L36,22" stroke="#2a9d8f" stroke-width="4"/>
+                  <path d="M12,16 L32,16" stroke="#007934" stroke-width="3"/>
+                  <circle cx="18" cy="9" r="5" fill="#d4a373"/>
+                  <circle cx="27" cy="9" r="5" fill="#e9c46a"/>
+                </g>
+                <!-- Cabeza -->
+                <circle cx="110" cy="83" r="27" fill="#cc8f66"/>
+                <g class="anim-blink">
+                  <circle cx="100" cy="83" r="3.3" fill="#151722"/>
+                  <circle cx="120" cy="83" r="3.3" fill="#151722"/>
+                </g>
+                <path class="anim-mouth" d="M101,96 Q110,103 119,96" stroke="#151722" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <!-- Lluchu / Chullo andino con orejeras y borlas animadas -->
+                <g class="anim-hat">
+                  <path d="M82,74 Q86,44 110,40 Q134,44 138,74 Z" fill="#d92b7a"/>
+                  <path d="M84,65 L136,65 L137,73 L83,73 Z" fill="#f9e300"/>
+                  <path d="M88,55 L132,55 L134,62 L86,62 Z" fill="#2a9d8f"/>
+                  <!-- Pompón superior -->
+                  <circle cx="110" cy="36" r="6" fill="#f9e300"/>
+                  <!-- Orejeras del lluchu -->
+                  <path d="M82,73 L78,96 Q84,101 89,94 L89,73 Z" fill="#d52b1e"/>
+                  <path d="M138,73 L142,96 Q136,101 131,94 L131,73 Z" fill="#d52b1e"/>
+                  <!-- Borlas colgantes -->
+                  <g class="anim-tassel">
+                    <line x1="83" y1="97" x2="80" y2="111" stroke="#f9e300" stroke-width="2"/>
+                    <circle cx="80" cy="112" r="3" fill="#2a9d8f"/>
+                    <line x1="137" y1="97" x2="140" y2="111" stroke="#f9e300" stroke-width="2"/>
+                    <circle cx="140" cy="112" r="3" fill="#2a9d8f"/>
+                  </g>
+                </g>
+              </g>
+            </svg></span>
+          <span class="cred-rol">Productor · cabecera de valle</span>
+          <span class="cred-nombre">Don Quispe</span>
+          <span class="cred-dice" data-speech-for="colla" aria-live="polite">“¡Suma uru! Ya está listo el costal; cuidemos la ruta desde el primer kilómetro.”</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <span class="marca">NORTESC</span>
+    <p>Hackathon Regional Santa Cruz 2026 · Reto 1: del campo al cliente.</p>
+    <p class="pie-fuentes">
+      Relieve: Terrain Tiles de Mapzen (SRTM) en AWS Open Data · Carretera: © colaboradores de OpenStreetMap ·
+      Deslizamientos: NASA LHASA.
+    </p>
+  </footer>
+
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/vendor/lenis.min.js"></script>
+  <script src="js/landing.js"></script>
+  <script type="module" src="js/landing-3d.js"></script>
 </body>
 </html>

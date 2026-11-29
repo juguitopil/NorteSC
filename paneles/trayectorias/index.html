@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1a1716">
+  <title>NorteSC · Cálculo de Trayectorias</title>
+  <link rel="stylesheet" href="../../css/trayectorias.css">
+</head>
+<body>
+  <header class="top">
+    <a class="back" href="../../index.html" aria-label="Volver a la entrada principal">←</a>
+    <h1>Cálculo de trayectorias</h1>
+    <span class="red" data-red role="status"></span>
+  </header>
+
+  <main class="main">
+    <form class="card" data-form novalidate>
+      <div class="route-pick">
+        <label class="field">
+          <span>Recojo</span>
+          <select data-from></select>
+        </label>
+        <button type="button" class="btn icon swap" data-swap aria-label="Intercambiar recojo y entrega">⇅</button>
+        <label class="field">
+          <span>Entrega</span>
+          <select data-to></select>
+        </label>
+      </div>
+      <label class="field" data-custom-wrap hidden>
+        <span>Coordenadas del punto “Otro” (lat, lon)</span>
+        <input data-custom inputmode="decimal" placeholder="-17.78, -63.18">
+      </label>
+
+      <div class="field">
+        <span>Camión</span>
+        <div class="chips" data-vehicles role="group" aria-label="Tipo de camión"></div>
+      </div>
+
+      <div class="grid2">
+        <label class="field">
+          <span>Carga (t)</span>
+          <input type="number" data-load min="0" step="0.5" inputmode="decimal">
+        </label>
+        <label class="field">
+          <span>Producto</span>
+          <select data-product></select>
+        </label>
+      </div>
+
+      <div class="field">
+        <span>Regreso</span>
+        <div class="chips" role="group" aria-label="Regreso">
+          <button type="button" class="chip" data-return="empty">Vacío</button>
+          <button type="button" class="chip" data-return="loaded">Con carga</button>
+        </div>
+      </div>
+      <div class="grid2" data-return-wrap hidden>
+        <label class="field">
+          <span>Carga de regreso (t)</span>
+          <input type="number" data-return-load min="0" step="0.5" inputmode="decimal">
+        </label>
+        <label class="field">
+          <span>Flete de regreso (Bs/t)</span>
+          <input type="number" data-return-freight min="0" step="10" inputmode="decimal" placeholder="opcional">
+        </label>
+      </div>
+
+      <div class="grid2">
+        <label class="field">
+          <span>Diésel (Bs/L)</span>
+          <input type="number" data-diesel min="0" step="0.01" inputmode="decimal">
+        </label>
+        <label class="field">
+          <span>Flete que cobras (Bs/t)</span>
+          <input type="number" data-freight min="0" step="10" inputmode="decimal" placeholder="opcional">
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Salida</span>
+        <input type="datetime-local" data-depart>
+      </label>
+
+      <details class="advanced">
+        <summary>Ajustes de mi camión y costos</summary>
+        <div class="grid2">
+          <label class="field"><span>Tara del camión (t)</span><input type="number" data-tare min="1" step="0.1" inputmode="decimal"></label>
+          <label class="field"><span>Potencia (kW)</span><input type="number" data-power min="50" step="10" inputmode="numeric"></label>
+          <label class="field"><span>Peajes ida y vuelta (Bs)</span><input type="number" data-tolls min="0" step="1" inputmode="decimal" value="0"></label>
+          <label class="field"><span>Otros costos (Bs/km)</span><input type="number" data-other min="0" step="0.1" inputmode="decimal" value="0"></label>
+          <label class="field"><span>Paradas y esperas (h)</span><input type="number" data-wait min="0" step="0.5" inputmode="decimal" value="0"></label>
+        </div>
+        <p class="muted">Otros costos: chofer, llantas, mantenimiento. No hay una tarifa pública verificada para Bolivia, así que ingresa la tuya. Las esperas se cuentan con el motor en ralentí (≈2 L/h).</p>
+      </details>
+
+      <button type="submit" class="btn primary" data-calc>Calcular ruta</button>
+      <p class="status" data-status aria-live="polite"></p>
+    </form>
+
+    <section data-result hidden></section>
+  </main>
+
+  <script src="../../js/iconos.js"></script>
+  <script src="../../js/red.js"></script>
+  <script src="../../js/incidentes/core.js"></script>
+  <script src="../../js/trayectorias/model.js"></script>
+  <script src="../../js/trayectorias/app.js"></script>
+</body>
+</html>
